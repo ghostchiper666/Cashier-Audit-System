@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f1729",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#14171e",
+                        "accent-blue": "#3b82f6",
+                        "accent-emerald": "#10b981",
+                        "accent-rose": "#f43f5e",
+                        "accent-amber": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Shift Management | Vikora Global Holdings</title>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">account_balance</span>
+</div>
+<h2 class="text-sm font-bold tracking-tight uppercase opacity-80">Vikora Global</h2>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-sm font-medium">Shift Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-sm font-medium">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Cashiers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2">
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3MFI4vaQdeH85Z-1v_t4j-mfGUkNvxMWCJGBg1apojBgPJuFqGelE79t1x6Oej02z1NbBURpDpQQGxXckD-rI68XoNilXop5_xfL8xOBkyS10Qwfk3I6w3shrogmGrKlmAAItxYVipNa7ZIJ1qUvIK5k9P_VkBpfaULRfNIxxUXoqa57cuM0VmjMSWTjIA9s_ucia_AoPft_GR5qrJVXDXOD_jYjOo2VdnGzp7Gn2x0wxNQSfAo-h715geptBqaH1MiGLm7a1ODtx"/>
+</div>
+<div>
+<p class="text-xs font-semibold">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-wider">System Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-[#11141a]">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between">
+<div>
+<h1 class="text-2xl font-bold tracking-tight">Shift Management</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400">Monitor real-time cashier activities and balances.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-lg">add</span>
+                        Create New Shift
+                    </button>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto">
+<!-- Quick Form Section (Shift Creation Sidebar/Form) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-blue">pending_actions</span>
+                                Initiate New Session
+                            </h3>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Shift Name</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:ring-primary" placeholder="e.g. AM Retail Primary" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Select Cashier</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:ring-primary">
+<option>Select staff member...</option>
+<option>Sarah Johnson</option>
+<option>Michael Chen</option>
+<option>Elena Rodriguez</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Start Time</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:ring-primary" type="time"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">End Time</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:ring-primary" type="time"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase text-slate-500 mb-1">Initial Cash Capital (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg pl-8 pr-4 py-2.5 text-sm focus:ring-primary" placeholder="500.00" type="number"/>
+</div>
+</div>
+<button class="w-full bg-primary/10 dark:bg-primary/30 text-primary dark:text-slate-100 border border-primary/20 hover:bg-primary hover:text-white transition-all py-3 rounded-lg font-bold text-sm">
+                                    Start Session Now
+                                </button>
+</div>
+</div>
+</div>
+<!-- Active Shifts Cards -->
+<div class="lg:col-span-2">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Active Shifts (3)</h3>
+<span class="flex items-center gap-1.5 text-xs font-bold text-accent-emerald bg-accent-emerald/10 px-2 py-1 rounded-full uppercase">
+<span class="size-2 rounded-full bg-accent-emerald animate-pulse"></span>
+                                Live Monitoring
+                            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Active Shift Card 1 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm hover:border-accent-blue/50 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Sarah Johnson</h4>
+<p class="text-xs text-slate-500">Main Counter Shift</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-slate-500 uppercase">Started</p>
+<p class="text-sm font-semibold">08:00 AM</p>
+</div>
+</div>
+<div class="space-y-3 mb-4">
+<div class="flex justify-between text-xs">
+<span class="text-slate-500">Expected Cash</span>
+<span class="font-mono font-bold">$1,240.50</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-blue h-full w-[65%]"></div>
+</div>
+</div>
+<button class="w-full py-2 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-white transition-all">
+                                    Monitor Details
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Active Shift Card 2 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm hover:border-accent-blue/50 transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-accent-amber/10 flex items-center justify-center text-accent-amber">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<h4 class="font-bold text-sm">Michael Chen</h4>
+<p class="text-xs text-slate-500">Service Point A</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs font-bold text-slate-500 uppercase">Started</p>
+<p class="text-sm font-semibold">09:15 AM</p>
+</div>
+</div>
+<div class="space-y-3 mb-4">
+<div class="flex justify-between text-xs">
+<span class="text-slate-500">Expected Cash</span>
+<span class="font-mono font-bold">$845.20</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-accent-amber h-full w-[40%]"></div>
+</div>
+</div>
+<button class="w-full py-2 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-white transition-all">
+                                    Monitor Details
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Shift History Table -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Shift History</h3>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<tr>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Date / ID</th>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Cashier</th>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Shift Type</th>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Final Variance</th>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Status</th>
+<th class="px-6 py-4 font-bold text-slate-500 uppercase text-[10px] tracking-widest">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold">Oct 24, 2023</p>
+<p class="text-xs text-slate-400">#SH-90432</p>
+</td>
+<td class="px-6 py-4 font-medium">Elena Rodriguez</td>
+<td class="px-6 py-4">Late Night</td>
+<td class="px-6 py-4">
+<span class="font-mono font-bold text-accent-emerald">$0.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-accent-emerald/10 text-accent-emerald border border-accent-emerald/20">Balanced</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold">Oct 23, 2023</p>
+<p class="text-xs text-slate-400">#SH-90411</p>
+</td>
+<td class="px-6 py-4 font-medium">Michael Chen</td>
+<td class="px-6 py-4">Afternoon Retail</td>
+<td class="px-6 py-4">
+<span class="font-mono font-bold text-accent-rose">-$14.50</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-accent-rose/10 text-accent-rose border border-accent-rose/20">Short</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold">Oct 23, 2023</p>
+<p class="text-xs text-slate-400">#SH-90398</p>
+</td>
+<td class="px-6 py-4 font-medium">Sarah Johnson</td>
+<td class="px-6 py-4">Morning Shift</td>
+<td class="px-6 py-4">
+<span class="font-mono font-bold text-accent-emerald">+$2.15</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-accent-amber/10 text-accent-amber border border-accent-amber/20">Over</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<p class="font-semibold">Oct 22, 2023</p>
+<p class="text-xs text-slate-400">#SH-90355</p>
+</td>
+<td class="px-6 py-4 font-medium">Elena Rodriguez</td>
+<td class="px-6 py-4">Service Point A</td>
+<td class="px-6 py-4">
+<span class="font-mono font-bold text-accent-emerald">$0.00</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-accent-emerald/10 text-accent-emerald border border-accent-emerald/20">Balanced</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined">visibility</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/30 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+<span class="text-xs text-slate-500">Showing 4 of 124 shifts</span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm leading-none">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 rounded bg-primary text-white text-xs font-bold">1</button>
+<button class="px-3 py-1.5 rounded text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800">2</button>
+<button class="px-3 py-1.5 rounded text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800">3</button>
+<button class="p-1.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-sm leading-none">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>
